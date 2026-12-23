@@ -83,11 +83,6 @@ st.set_page_config(page_title="Διαχωρισμός εγγράφων", layout=
 st.title("📄 Διαχωρισμός εγγράφων αποστολής")
 
 saved = CUSTOMERS.read_text(encoding="utf-8") if CUSTOMERS.exists() else ""
-names = st.sidebar.text_area("Πελάτες (ένας ανά γραμμή, προαιρετικά: Όνομα = ALIAS1, ALIAS2)",
-                             saved, height=260)
-if st.sidebar.button("Αποθήκευση πελατών"):
-    CUSTOMERS.write_text(names, encoding="utf-8")
-
 upload = st.file_uploader("Ανέβασε το σκαναρισμένο PDF", type="pdf")
 if not upload:
     st.stop()
@@ -108,7 +103,7 @@ doc = fitz.open(stream=data, filetype="pdf")
 types = [classify(t) for t in texts]
 
 left, right = st.columns(2)
-customer = left.text_input("Πελάτης", find_customer(texts, names.splitlines()), key=f"c{uid}")
+customer = left.text_input("Πελάτης", find_customer(texts, saved.splitlines()), key=f"c{uid}")
 day = right.date_input("Ημερομηνία αποστολής", find_date(texts, types),
                        format="DD/MM/YYYY", key=f"d{uid}")
 
