@@ -79,7 +79,7 @@ def find_date(texts, types):
     return None
 
 
-st.set_page_config(page_title="Διαχωρισμός εγγράφων", layout="wide")
+st.set_page_config(page_title="Διαχωρισμός εγγράφων", page_icon="📦", layout="wide")
 st.title("📄 Διαχωρισμός εγγράφων αποστολής")
 
 saved = CUSTOMERS.read_text(encoding="utf-8") if CUSTOMERS.exists() else ""
